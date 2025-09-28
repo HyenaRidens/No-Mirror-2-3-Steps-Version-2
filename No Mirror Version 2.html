@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoMir Vers. 2</title>
+    <!-- Aggiunta del font Roboto e Comfortaa da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Comfortaa:wght@300;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset completo per tutti gli elementi */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            padding: 0;
+        }
+        
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 374px;
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin: 0;
+            padding-top: 1px;
+        }
+        
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            justify-content: center;
+            margin: 0;
+        }
+        
+        .controller {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 6px;
+            width: 70px;
+            height: 40px;
+        }
+        
+        .controller.t-controller {
+            width: 70px;
+        }
+        
+        .key-button {
+            background-color: transparent;
+            color: white;
+            width: 70px;
+            height: 40px;
+            font-size: 23.5px; /* Aumentato di 2px da 21.5px a 23.5px */
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+            line-height: 1;
+        }
+        
+        .key-button.key-t {
+            width: 70px;
+        }
+        
+        /* Effetto per il tasto P con bordo spesso e scuro */
+        .key-p {
+            background: linear-gradient(to bottom, #3AA6FF, #2196F3);
+            border: 4px solid #0D47A1 !important;
+        }
+        
+        .key-p:hover {
+            background: linear-gradient(to bottom, #4BB6FF, #3196F3);
+            transform: translateY(-1px);
+            border: 4px solid #0D47A1 !important;
+        }
+        
+        .key-p:active {
+            background: linear-gradient(to bottom, #1976D2, #1565C0);
+            transform: translateY(2px);
+            border: 4px solid #002171 !important;
+        }
+        
+        /* Effetto per il tasto B con bordo spesso e scuro */
+        .key-b {
+            background: linear-gradient(to bottom, #D20000, #C20000);
+            border: 4px solid #8B0000 !important;
+        }
+        
+        .key-b:hover {
+            background: linear-gradient(to bottom, #E20000, #D20000);
+            transform: translateY(-1px);
+            border: 4px solid #8B0000 !important;
+        }
+        
+        .key-b:active {
+            background: linear-gradient(to bottom, #B00000, #A00000);
+            transform: translateY(2px);
+            border: 4px solid #5D0000 !important;
+        }
+        
+        /* Effetto per il tasto T con bordo spesso e scuro */
+        .key-t {
+            background: linear-gradient(to bottom, #4CAF50, #388E3C);
+            border: 4px solid #1B5E20 !important;
+        }
+        
+        .key-t:hover {
+            background: linear-gradient(to bottom, #5CBF60, #489E4C);
+            transform: translateY(-1px);
+            border: 4px solid #1B5E20 !important;
+        }
+        
+        .key-t:active {
+            background: linear-gradient(to bottom, #3A8F3C, #287E2C);
+            transform: translateY(2px);
+            border: 4px solid #0D3D10 !important;
+        }
+        
+        /* Stili per i pulsanti Reset e Undo */
+        .number-controller {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 6px;
+            width: 108px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            position: relative;
+            overflow: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .number-controller:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .reset-button {
+            background: linear-gradient(to bottom, #9932cc, #7b2fb3);
+            border: 4px solid #4A148C !important;
+            width: 108px;
+            height: 40px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reset-button:hover {
+            background: linear-gradient(to bottom, #a942d6, #8b2fa3);
+            transform: translateY(-1px);
+            border: 4px solid #4A148C !important;
+        }
+        
+        .reset-button:active {
+            background: linear-gradient(to bottom, #7a2aa3, #5a1a83);
+            transform: translateY(2px);
+            border: 4px solid #311B92 !important;
+        }
+        
+        .number-label {
+            color: white;
+            font-size: 23.5px; /* Aumentato di 2px da 21.5px a 23.5px */
+            font-weight: bold;
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+            line-height: 1;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Aumenta la distanza dal tasto T ai tasti reset e undo */
+        .row .controller:nth-child(3) {
+            margin-right: 7px;
+        }
+        
+        /* Stili per le Bead Road */
+        .bead-road-container {
+            margin-top: 14px;
+            width: 100%;
+            max-width: 374px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .bead-road-container.first {
+            margin-top: 7px;
+            height: 33px; /* Ridotto di 10px da 43px */
+            display: none; /* Nascondiamo la prima bead road */
+        }
+        
+        .bead-road-container.second {
+            margin-top: 4px;
+            margin-bottom: 0px;
+        }
+        
+        .bead-road-container.third {
+            margin-top: 0px;
+            height: 115px;
+            display: none; /* Nascondiamo la terza bead road */
+        }
+        
+        .bead-road-container.fourth {
+            margin-top: 4px;
+            height: 256px;
+        }
+        
+        .bead-road-container.fifth {
+            margin-top: 4px;
+        }
+        
+        .bead-road {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            padding: var(--padding-bead-road) 15px var(--padding-bead-road) 15px;
+            background-color: #000000;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 374px;
+            overflow-x: auto;
+            gap: 8px;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            touch-action: none;
+            scroll-behavior: smooth;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        
+        .bead-road.small {
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        .bead-road.medium {
+            height: 30px;
+            position: relative;
+            align-items: center;
+            --padding-bead-road: 11px;
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            gap: 15px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        .bead-road.large {
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        .bead-column {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 23px; /* Ridotto di 2px da 25px */
+            flex-shrink: 0;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            touch-action: none;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .bead-road.small .bead-column {
+            padding-top: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 7px;
+        }
+        
+        .bead-road.large .bead-column {
+            padding-top: 0;
+            gap: 11px;
+            height: 100%;
+        }
+        
+        .bead {
+            width: 23px; /* Ridotto di 2px da 25px */
+            height: 23px; /* Ridotto di 2px da 25px */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 17px; /* Aumentato di 2px da 15px */
+            color: white;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            touch-action: none;
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+            line-height: 1;
+        }
+        
+        /* Modifica per i pallini nella prima bead road - aumenta diametro di 2px */
+        .bead-road.small .bead {
+            width: 25px; /* Aumentato di 2px da 23px a 25px */
+            height: 25px; /* Aumentato di 2px da 23px a 25px */
+            font-size: 14px; /* Mantenuto invariato */
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .bead-p {
+            background-color: #2196F3;
+        }
+        
+        .bead-b {
+            background-color: #C20000;
+        }
+        
+        .bead-t {
+            background-color: #4CAF50;
+        }
+        
+        .bead-road.medium .comparison-emoji {
+            position: static;
+            width: 15px;
+            height: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            background-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            touch-action: none;
+            transform: none;
+            flex-shrink: 0;
+            /* Centrato verticalmente */
+            margin: 0;
+            align-self: center;
+        }
+        
+        /* Stili per il controller con due elementi */
+        .dual-controller {
+            display: flex;
+            width: 100%;
+            max-width: 374px;
+            margin-top: 4px;
+            gap: 4px;
+            justify-content: space-between;
+            height: 35px; /* Aumentato di 5px da 30px */
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .dual-controller-item {
+            height: 35px; /* Aumentato di 5px da 30px */
+            background-color: #333;
+            border-radius: 4px;
+            flex: 1;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px; /* Aumentato di 2px */
+            overflow: hidden;
+            border: none !important;
+            box-sizing: border-box;
+        }
+        
+        /* Disabilita l'interattività per il secondo elemento del dual-controller (Stake) */
+        .dual-controller-item[data-dual-index="1"] {
+            cursor: default !important; /* Disabilita il cursore pointer */
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+        }
+        
+        /* Stili per i suggerimenti nel controller Opzione 1 */
+        .suggestion-container-controller {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        
+        /* Stili per il controller dual in stato di attesa */
+        .dual-controller-item[data-dual-index="0"].waiting {
+            background-color: #666666 !important;
+            border-color: #444444 !important;
+            cursor: default !important; /* Disabilita il cursore pointer */
+        }
+        
+        .dual-controller-item[data-dual-index="0"].banker {
+            background-color: #C20000 !important;
+            border-color: #8B0000 !important;
+            cursor: default !important; /* Disabilita il cursore pointer */
+        }
+        
+        .dual-controller-item[data-dual-index="0"].player {
+            background-color: #0000FF !important;
+            border-color: #000080 !important;
+            cursor: default !important; /* Disabilita il cursore pointer */
+        }
+        
+        .dual-controller-item[data-dual-index="0"] .suggestion-container-controller {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Rimozione bordi ed effetti hover per il contenitore di wait, banker e player */
+        .dual-controller-item[data-dual-index="0"],
+        .dual-controller-item[data-dual-index="0"].waiting,
+        .dual-controller-item[data-dual-index="0"].banker,
+        .dual-controller-item[data-dual-index="0"].player {
+            border: none !important; /* Assicuriamo che non ci siano bordi */
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+        }
+        
+        /* Stili per il testo WAIT, PLAYER, BANKER - Comfortaa Bold 700 */
+        .dual-controller-item[data-dual-index="0"] .suggestion-container-controller div {
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700; /* Bold */
+            font-size: 23px; /* Aumentato di 2px da 21px a 23px */
+        }
+        
+        /* Stili per il controller Stake con valore dinamico */
+        .dual-controller-item[data-dual-index="1"] {
+            flex-direction: column;
+            justify-content: center;
+            padding: 2px 0;
+        }
+        
+        /* Stili per l'etichetta Stake - Comfortaa Bold 700 */
+        .stake-label {
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700; /* Bold */
+            font-size: 14px; /* Aumentato di 2px da 12px */
+            line-height: 1;
+        }
+        
+        /* Stili per il valore numerico dello Stake - Comfortaa Semibold 600 */
+        .stake-value {
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 600; /* Semibold */
+            font-size: 12px; /* Aumentato di 2px da 10px */
+            line-height: 1;
+            color: #FFEB3B;
+        }
+        
+        /* Stili per i 7 controller in basso */
+        .bottom-controllers {
+            display: flex;
+            width: 100%;
+            max-width: 374px;
+            margin-top: 4px;
+            gap: 4px;
+            justify-content: space-between;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        /* Stili per le etichette dei controller bottom (Base, Step 2-7) - Comfortaa Bold 700 */
+        .bottom-controller {
+            height: 30px; /* Modificato da 10px a 30px */
+            background-color: #7E57C2; /* Cambiato da #333 a #7E57C2 (come Start) */
+            border-radius: 4px;
+            flex: 1;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white; /* Testo bianco come Start */
+            font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+            font-weight: 700; /* Bold */
+            font-size: 12px; /* Ridotto di 2px da 14px a 12px */
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 2px;
+            box-sizing: border-box;
+        }
+        
+        .bottom-controller:hover {
+            background-color: #6a4bb0; /* Hover più scuro come Start */
+        }
+        
+        .bottom-controller.active {
+            background-color: #2196F3; /* Blue 500 quando attivo */
+        }
+        
+        /* Stili per il secondo controller con 7 elementi e sfondo bianco */
+        .bottom-controllers.white-bg {
+            background-color: transparent;
+            border-radius: 4px;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Stili per i valori numerici dei controller bottom bianchi - Comfortaa Semibold 600 */
+        .bottom-controllers.white-bg .bottom-controller {
+            background-color: white; /* Cambiato da #7E57C2 a white */
+            border: 1px solid black !important; /* Assicuriamo che il bordo sia visibile */
+            color: #000000; /* Cambiato a nero */
+            box-sizing: border-box; /* Assicuriamo che il bordo non influenzi le dimensioni */
+            font-size: 15px; /* Aumentato di 2px da 13px */
+            font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+            font-weight: 600; /* Semibold */
+            border-radius: 4px;
+        }
+        
+        /* Disabilita l'interattività per i valori numerici escluso il primo */
+        .bottom-controllers.white-bg .bottom-controller:not(:first-child) {
+            cursor: default !important; /* Disabilita il cursore pointer */
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+            transition: none; /* Rimuovi le transizioni */
+        }
+        
+        /* Rimuovi gli effetti hover per i valori numerici escluso il primo */
+        .bottom-controllers.white-bg .bottom-controller:not(:first-child):hover {
+            background-color: white !important; /* Mantiene il colore originale */
+            transform: none !important; /* Rimuovi le trasformazioni */
+        }
+        
+        /* Mantieni l'evidenziazione blu per i valori numerici quando sono attivi */
+        .bottom-controllers.white-bg .bottom-controller:not(:first-child).active {
+            background-color: #2196F3 !important; /* Blu quando è attivo */
+            color: white !important; /* Testo bianco quando è attivo */
+        }
+        
+        /* Rimosso lo sfondo giallo dal primo controller */
+        .bottom-controllers.white-bg .bottom-controller:first-child {
+            background-color: white; /* Cambiato da #7E57C2 a white */
+            cursor: text; /* Cursore testo per indicare che è modificabile */
+        }
+        
+        .bottom-controllers.white-bg .bottom-controller:first-child:hover {
+            background-color: #f0f0f0; /* Cambiato da #6a4bb0 a #f0f0f0 per hover più chiaro */
+        }
+        
+        .bottom-controllers.white-bg .bottom-controller:first-child.active {
+            background-color: #2196F3; /* Blu quando è attivo anche il primo elemento */
+            color: white;
+        }
+        
+        /* Stili per i controller divisi in 4 parti */
+        .quad-controllers {
+            display: flex;
+            width: 100%;
+            max-width: 374px;
+            margin-top: 4px;
+            gap: 4px;
+            justify-content: space-between;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .quad-controller {
+            height: 30px;
+            background-color: #7E57C2; /* Cambiato sfondo in #7E57C2 */
+            border-radius: 4px;
+            flex: 1;
+            cursor: default !important; /* Disabilita il cursore pointer */
+            transition: none; /* Rimuovi le transizioni */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white; /* Testo bianco per contrasto */
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px; /* Aumentato di 2px da 12px */
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 2px;
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+            box-sizing: border-box;
+        }
+        
+        /* Rimuovi gli effetti hover e active */
+        .quad-controller:hover,
+        .quad-controller:active,
+        .quad-controller:focus {
+            background-color: #7E57C2 !important; /* Mantiene il colore originale */
+            transform: none !important; /* Rimuovi le trasformazioni */
+        }
+        
+        /* Rimuovi l'effetto active */
+        .quad-controller.active {
+            background-color: #7E57C2 !important; /* Mantiene il colore originale invece di #2196F3 */
+        }
+        
+        /* Stili per le etichette dei controller quad (Start, Now, Units, P/L) - Comfortaa Bold 700 */
+        .quad-controller[data-quad-index="0"],
+        .quad-controller[data-quad-index="1"],
+        .quad-controller[data-quad-index="2"],
+        .quad-controller[data-quad-index="3"] {
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700; /* Bold */
+            font-size: 16px; /* Aumentato di 2px da 14px */
+        }
+        
+        /* Stili per il controller con sfondo bianco e bordo nero */
+        .quad-controllers.white-bg {
+            background-color: transparent;
+            border-radius: 4px;
+            padding: 0;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 374px;
+            margin-top: 4px;
+            gap: 4px;
+            justify-content: space-between;
+            display: flex;
+        }
+        
+        /* Stili per i valori numerici dei controller quad bianchi - Comfortaa Semibold 600 */
+        .quad-controllers.white-bg .quad-controller {
+            background-color: white;
+            border: 1px solid black !important;
+            color: #333;
+            box-sizing: border-box;
+            font-size: 16px; /* Aumentato di 2px da 14px */
+            font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+            font-weight: 600; /* Semibold */
+            border-radius: 4px;
+            cursor: default !important; /* Disabilita il cursore pointer */
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+            transition: none; /* Rimuovi le transizioni */
+            height: 30px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Stile speciale per il primo controller (Start) che è modificabile */
+        .quad-controllers.white-bg .quad-controller[data-quad-white-index="0"] {
+            cursor: text !important;
+            pointer-events: auto !important;
+        }
+        
+        /* Rimuovi gli effetti hover e active per i controller bianchi */
+        .quad-controllers.white-bg .quad-controller:hover,
+        .quad-controllers.white-bg .quad-controller:active,
+        .quad-controllers.white-bg .quad-controller:focus {
+            background-color: white !important; /* Mantiene il colore originale */
+            transform: none !important; /* Rimuovi le trasformazioni */
+        }
+        
+        /* Rimuovi l'effetto active per i controller bianchi */
+        .quad-controllers.white-bg .quad-controller.active {
+            background-color: white !important; /* Mantiene il colore originale invece di #2196F3 */
+            color: #333; /* Mantiene il colore del testo originale */
+        }
+        
+        /* Stili per i controller divisi in 3 parti */
+        .tri-controllers {
+            display: flex;
+            width: 100%;
+            max-width: 374px;
+            margin-top: 4px;
+            gap: 4px;
+            justify-content: space-between;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .tri-controller {
+            height: 30px;
+            background-color: #7E57C2; /* Cambiato sfondo da #333 a #7E57C2 */
+            border-radius: 4px;
+            flex: 1;
+            cursor: default !important; /* Disabilita il cursore pointer */
+            transition: none; /* Rimuovi le transizioni */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px; /* Aumentato di 2px da 14px */
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 2px;
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+            box-sizing: border-box;
+        }
+        
+        /* Rimuovi gli effetti hover e active */
+        .tri-controller:hover,
+        .tri-controller:active,
+        .tri-controller:focus {
+            background-color: #7E57C2 !important; /* Mantiene il colore originale */
+            transform: none !important; /* Rimuovi le trasformazioni */
+        }
+        
+        /* Rimuovi l'effetto active */
+        .tri-controller.active {
+            background-color: #7E57C2 !important; /* Mantiene il colore originale invece di #2196F3 */
+        }
+        
+        /* Stili per le etichette dei controller tri (Highest, Lowest, Drawdown) - Comfortaa Bold 700 */
+        .tri-controller[data-tri-index="0"],
+        .tri-controller[data-tri-index="1"],
+        .tri-controller[data-tri-index="2"] {
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700; /* Bold */
+            font-size: 18px; /* Aumentato di 2px da 16px */
+        }
+        
+        /* Stili per il controller con 3 parti, sfondo bianco e bordo nero */
+        .tri-controllers.white-bg {
+            background-color: transparent;
+            border-radius: 4px;
+            padding: 0;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 374px;
+            margin-top: 4px;
+            gap: 4px;
+            justify-content: space-between;
+            display: flex;
+        }
+        
+        /* Stili per i valori numerici dei controller tri bianchi - Comfortaa Semibold 600 */
+        .tri-controllers.white-bg .tri-controller {
+            background-color: white;
+            border: 1px solid black !important;
+            color: #000000; /* Cambiato a nero */
+            box-sizing: border-box;
+            font-size: 18px; /* Aumentato di 2px da 16px */
+            font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+            font-weight: 600; /* Semibold */
+            border-radius: 4px;
+            cursor: default !important; /* Disabilita il cursore pointer */
+            pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+            transition: none; /* Rimuovi le transizioni */
+            height: 30px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Rimuovi gli effetti hover e active per i controller bianchi */
+        .tri-controllers.white-bg .tri-controller:hover,
+        .tri-controllers.white-bg .tri-controller:active,
+        .tri-controllers.white-bg .tri-controller:focus {
+            background-color: white !important; /* Mantiene il colore originale */
+            transform: none !important; /* Rimuovi le trasformazioni */
+        }
+        
+        /* Rimuovi l'effetto active per i controller bianchi */
+        .tri-controllers.white-bg .tri-controller.active {
+            background-color: white !important; /* Mantiene il colore originale invece di #2196F3 */
+            color: #000000; /* Mantiene il colore del testo originale */
+        }
+        
+        /* Media query per schermi molto piccoli */
+        @media (max-width: 320px) {
+            .key-button {
+                width: 52px;
+                height: 40px;
+                font-size: 24px; /* Aumentato di 2px da 22px a 24px */
+                font-family: 'Roboto', sans-serif;
+                text-align: center;
+                line-height: 1;
+            }
+            
+            .key-button.key-t {
+                width: 52px;
+            }
+            
+            .controller {
+                width: 52px;
+                height: 40px;
+                padding: 0;
+            }
+            
+            .controller.t-controller {
+                width: 52px;
+            }
+            
+            .number-controller {
+                width: 85px;
+                height: 40px;
+                padding: 0;
+            }
+            
+            .reset-button {
+                width: 85px;
+                height: 40px;
+            }
+            
+            .number-label {
+                font-size: 24px; /* Aumentato di 2px da 22px a 24px */
+                font-family: 'Roboto', sans-serif;
+                line-height: 1;
+            }
+            
+            .row {
+                gap: 16px;
+            }
+            
+            .row .controller:nth-child(3) {
+                margin-right: 5px;
+            }
+            
+            .bead {
+                width: 18px; /* Ridotto di 2px da 20px */
+                height: 18px; /* Ridotto di 2px da 20px */
+                font-size: 15px; /* Aumentato di 2px da 13px */
+                font-family: 'Roboto', sans-serif;
+                text-align: center;
+                line-height: 1;
+            }
+            
+            /* Modifica per i pallini nella prima bead road in versione mobile */
+            .bead-road.small .bead {
+                width: 20px; /* Aumentato di 2px da 18px a 20px */
+                height: 20px; /* Aumentato di 2px da 18px a 20px */
+                font-size: 11px; /* Mantenuto invariato */
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+            
+            /* Modifica per le colonne nella prima bead road in versione mobile */
+            .bead-column {
+                width: 20px; /* Aumentato di 2px da 18px a 20px */
+                gap: 9px;
+            }
+            
+            .bead-road.small .bead-column {
+                gap: 8px;
+            }
+            
+            .bead-road.medium {
+                height: 24px !important;
+                --padding-bead-road: 0px !important;
+                padding-top: 0px !important;
+                padding-bottom: 0px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+            }
+            
+            #bead-road-5 {
+                height: 24px !important;
+                --padding-bead-road: 0px !important;
+                padding-top: 0px !important;
+                padding-bottom: 0px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+            }
+            
+            .bead-road.medium .comparison-emoji {
+                width: 15px !important;
+                height: 15px !important;
+                font-size: 14px !important;
+                top: auto !important;
+                transform: none !important;
+                line-height: 1 !important;
+                margin: 0;
+                align-self: center;
+            }
+            
+            .bead-road-container.first {
+                margin-top: 7px;
+                height: 23px; /* Ridotto di 10px da 33px */
+                display: none; /* Nascondiamo anche nella versione mobile */
+            }
+            
+            .bead-road-container.second {
+                margin-top: 4px;
+                margin-bottom: 0px;
+            }
+            
+            .bead-road-container.third {
+                margin-top: 0px;
+                height: 91px;
+                display: none; /* Nascondiamo anche nella versione mobile */
+            }
+            
+            .bead-road-container.fourth {
+                height: 221px;
+            }
+            
+            .bead-road-container {
+                max-width: 294px;
+                margin-top: 14px;
+            }
+            
+            .bead-road {
+                max-width: 294px;
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+            }
+            
+            .bead-road.large .bead-column {
+                width: 23px; /* Ridotto di 2px da 25px */
+                gap: 11px;
+                height: 100%;
+            }
+            
+            .bead-road.large .bead {
+                width: 23px; /* Ridotto di 2px da 25px */
+                height: 23px; /* Ridotto di 2px da 25px */
+                font-size: 15px; /* Aumentato di 2px da 13px */
+            }
+            
+            .bead-road.small .bead-column {
+                padding-top: 0;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+            }
+            
+            .bottom-controllers {
+                max-width: 294px;
+            }
+            
+            .dual-controller {
+                max-width: 294px;
+            }
+            
+            .dual-controller-item {
+                font-size: 14px; /* Aumentato di 2px */
+            }
+            
+            .stake-label {
+                font-size: 10px;
+            }
+            
+            .stake-value {
+                font-size: 8px;
+            }
+            
+            .bottom-controller {
+                font-size: 8px; /* Ridotto di 2px da 10px a 8px */
+            }
+            
+            .bottom-controllers.white-bg .bottom-controller {
+                font-size: 11px; /* Aumentato di 2px da 9px a 11px */
+                font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+                font-weight: 600; /* Semibold */
+            }
+            
+            /* Disabilita l'interattività per i valori numerici escluso il primo nella versione mobile */
+            .bottom-controllers.white-bg .bottom-controller:not(:first-child) {
+                cursor: default !important; /* Disabilita il cursore pointer */
+                pointer-events: none; /* Disabilita completamente gli eventi del mouse */
+                transition: none; /* Rimuovi le transizioni */
+            }
+            
+            /* Rimuovi gli effetti hover per i valori numerici escluso il primo nella versione mobile */
+            .bottom-controllers.white-bg .bottom-controller:not(:first-child):hover {
+                background-color: white !important; /* Mantiene il colore originale */
+                transform: none !important; /* Rimuovi le trasformazioni */
+            }
+            
+            /* Mantieni l'evidenziazione blu per i valori numerici quando sono attivi nella versione mobile */
+            .bottom-controllers.white-bg .bottom-controller:not(:first-child).active {
+                background-color: #2196F3 !important; /* Blu quando è attivo */
+                color: white !important; /* Testo bianco quando è attivo */
+            }
+            
+            .quad-controller {
+                font-size: 12px; /* Aumentato di 2px da 10px */
+            }
+            
+            .quad-controllers.white-bg .quad-controller {
+                font-size: 12px; /* Aumentato di 2px da 10px */
+                font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+                font-weight: 600; /* Semibold */
+            }
+            
+            .tri-controller {
+                font-size: 14px; /* Aumentato di 2px da 12px */
+            }
+            
+            .tri-controllers.white-bg .tri-controller {
+                font-size: 14px; /* Aumentato di 2px da 12px */
+                font-family: 'Comfortaa', sans-serif; /* Cambiato a Comfortaa */
+                font-weight: 600; /* Semibold */
+            }
+            
+            /* Aumentiamo anche il font di WAIT, PLAYER, BANKER nella versione mobile */
+            .dual-controller-item[data-dual-index="0"] .suggestion-container-controller div {
+                font-size: 19px; /* Aumentato di 2px da 17px a 19px */
+            }
+        }
+        
+        .bead-road.large .bead {
+            width: 23px; /* Ridotto di 2px da 26px */
+            height: 23px; /* Ridotto di 2px da 26px */
+        }
+        
+        #bead-road-5 {
+            height: 28px;
+        }
+        
+        button, input, select, textarea, a {
+            border: none !important;
+            outline: none !important;
+            text-decoration: none !important;
+        }
+        
+        :focus, :active, :hover, :visited, :link {
+            outline: none !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        
+        .key-p, .key-b, .key-t, .reset-button {
+            border-style: solid !important;
+            border-width: 4px !important;
+        }
+        
+        .key-p:focus, .key-b:focus, .key-t:focus, .reset-button:focus,
+        .key-p:active, .key-b:active, .key-t:active, .reset-button:active,
+        .key-p:hover, .key-b:hover, .key-t:hover, .reset-button:hover {
+            border-style: solid !important;
+            border-width: 4px !important;
+        }
+        
+        .key-p:focus {
+            border-color: #0D47A1 !important;
+        }
+        
+        .key-b:focus {
+            border-color: #8B0000 !important;
+        }
+        
+        .key-t:focus {
+            border-color: #1B5E20 !important;
+        }
+        
+        .reset-button:focus {
+            border-color: #4A148C !important;
+        }
+        
+        .key-button:focus, .reset-button:focus {
+            outline: none !important;
+            box-shadow: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .key-button, .reset-button {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-focus-ring-color: transparent;
+        }
+        
+        .bead-road-container,
+        .bead-road,
+        .bead-column,
+        .bead,
+        .comparison-emoji {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            touch-action: none;
+        }
+        
+        /* Nascondiamo le scrollbar per le bead road con gli emoji */
+        .bead-road.medium::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .bead-road.medium {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="controller">
+                    <button class="key-button key-p">P</button>
+                </div>
+                <div class="controller">
+                    <button class="key-button key-b">B</button>
+                </div>
+                <div class="controller t-controller">
+                    <button class="key-button key-t">T</button>
+                </div>
+                <div class="number-controller undo-button" tabindex="0">
+                    <div class="reset-button">
+                        <div class="number-label">U / R</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Spostiamo la quarta bead road in alto -->
+        <div class="bead-road-container fourth">
+            <div class="bead-road large" id="bead-road-4">
+                <div class="bead-column" data-column="0"></div>
+                <div class="bead-column" data-column="1"></div>
+                <div class="bead-column" data-column="2"></div>
+                <div class="bead-column" data-column="3"></div>
+                <div class="bead-column" data-column="4"></div>
+                <div class="bead-column" data-column="5"></div>
+                <div class="bead-column" data-column="6"></div>
+                <div class="bead-column" data-column="7"></div>
+                <div class="bead-column" data-column="8"></div>
+                <div class="bead-column" data-column="9"></div>
+            </div>
+        </div>
+        
+        <div class="bead-road-container second">
+            <div class="bead-road medium" id="bead-road-2">
+            </div>
+        </div>
+        
+        <div class="bead-road-container fifth">
+            <div class="bead-road medium" id="bead-road-5">
+            </div>
+        </div>
+        
+        <!-- Bead roads nascoste ma con logica attiva -->
+        <div class="bead-road-container first">
+            <div class="bead-road small" id="bead-road-1">
+            </div>
+        </div>
+        
+        <div class="bead-road-container third">
+            <div class="bead-road small" id="bead-road-3">
+            </div>
+        </div>
+        
+        <!-- Aggiungiamo il controller con due elementi -->
+        <div class="dual-controller">
+            <div class="dual-controller-item waiting" data-dual-index="0">
+                <div class="suggestion-container-controller">
+                    <div style="color: white; font-family: 'Comfortaa', sans-serif; font-weight: 700; font-size: 23px; text-shadow: 0 0 5px rgba(0,0,0,0.8);">W A I T</div>
+                </div>
+            </div>
+            <div class="dual-controller-item" data-dual-index="1">
+                <div class="stake-label">Stake</div>
+                <div class="stake-value" id="stake-value">0.10</div>
+            </div>
+        </div>
+        
+        <!-- Aggiungiamo i 7 controller in basso con testo -->
+        <div class="bottom-controllers">
+            <div class="bottom-controller" data-index="0">Base</div>
+            <div class="bottom-controller" data-index="1">Step 2</div>
+            <div class="bottom-controller" data-index="2">Step 3</div>
+            <div class="bottom-controller" data-index="3">Step 4</div>
+            <div class="bottom-controller" data-index="4">Step 5</div>
+            <div class="bottom-controller" data-index="5">Step 6</div>
+            <div class="bottom-controller" data-index="6">Step 7</div>
+        </div>
+        
+        <!-- Aggiungiamo il secondo controller con 7 elementi e sfondo bianco -->
+        <div class="bottom-controllers white-bg">
+            <div class="bottom-controller" data-white-index="0" contenteditable="true">0.10</div>
+            <div class="bottom-controller" data-white-index="1">0.10</div>
+            <div class="bottom-controller" data-white-index="2">0.30</div>
+            <div class="bottom-controller" data-white-index="3">0.60</div>
+            <div class="bottom-controller" data-white-index="4">1.20</div>
+            <div class="bottom-controller" data-white-index="5">2.40</div>
+            <div class="bottom-controller" data-white-index="6">4.80</div>
+        </div>
+        
+        <!-- Primo controller con 4 parti -->
+        <div class="quad-controllers">
+            <div class="quad-controller" data-quad-index="0">Start</div>
+            <div class="quad-controller" data-quad-index="1">Now</div>
+            <div class="quad-controller" data-quad-index="2">Units</div>
+            <div class="quad-controller" data-quad-index="3">P / L</div>
+        </div>
+        
+        <!-- Secondo controller con 4 parti, sfondo bianco e bordo nero -->
+        <div class="quad-controllers white-bg">
+            <div class="quad-controller" data-quad-white-index="0" contenteditable="true">1000.00</div>
+            <div class="quad-controller" data-quad-white-index="1">1000.00</div>
+            <div class="quad-controller" data-quad-white-index="2">0</div>
+            <div class="quad-controller" data-quad-white-index="3">0.00</div>
+        </div>
+        
+        <!-- Terzo controller con 3 parti -->
+        <div class="tri-controllers">
+            <div class="tri-controller" data-tri-index="0">Highest</div>
+            <div class="tri-controller" data-tri-index="1">Lowest</div>
+            <div class="tri-controller" data-tri-index="2">Drawdown</div>
+        </div>
+        
+        <!-- Quarto controller con 3 parti, sfondo bianco e bordo nero -->
+        <div class="tri-controllers white-bg">
+            <div class="tri-controller" data-tri-white-index="0">1000.00</div>
+            <div class="tri-controller" data-tri-white-index="1">1000.00</div>
+            <div class="tri-controller" data-tri-white-index="2">0.00</div>
+        </div>
+    </div>
+    
+    <audio id="player-audio" preload="auto"></audio>
+    <audio id="banker-audio" preload="auto"></audio>
+    
+    <script>
+        console.log("JavaScript in esecuzione - NoMir Vers. 2");
+        
+        // Dichiarazione delle variabili globali
+        let pButton, bButton, tButton, undoButton;
+        let beadRoad1, beadRoad2, beadRoad3, beadRoad4, beadRoad5;
+        let playerAudio, bankerAudio;
+        let bottomControllers, dualControllerItems, whiteBgControllers;
+        let quadControllers, whiteBgQuadControllers, triControllers, whiteBgTriControllers;
+        let stakeValueElement;
+        
+        const PLAYER_AUDIO_URL = "https://raw.githubusercontent.com/HyenaRidens/Files-Audio-for-Vocal-No-Mirror-file/main/Player%20Female%20Voice%202.mp3";
+        const BANKER_AUDIO_URL = "https://raw.githubusercontent.com/HyenaRidens/Files-Audio-for-Vocal-No-Mirror-file/main/Banker%20Female%20Voice%202.mp3";
+        
+        let beadHistory1 = [];
+        let beadHistory3 = [];
+        let beadHistory4 = [];
+        let columns1 = [];
+        let columns3 = [];
+        let columns4 = [];
+        let totalDigits = 0;
+        let firstRoadCompleted = false;
+        let thirdRoadCompleted = false;
+        let audioContext = null;
+        let pressTimer = null;
+        let isLongPress = false;
+        let isProcessing = false;
+        let lastSuggestionColumn = null;
+        let suggestionIndex = 0;
+        let suggestionWon = false;
+        let waitingForInput = false;
+        let currentSuggestion = null;
+        let audioFilesLoaded = false;
+        let isResetPending = false;
+        let activeBottomController = null;
+        let activeDualControllerItem = null;
+        let activeWhiteBgController = null;
+        let activeQuadController = null;
+        let activeWhiteBgQuadController = null;
+        let activeTriController = null;
+        let activeWhiteBgTriController = null;
+        let currentStepIndex = 0; // Indice per tracciare lo step attivo (controller numerico)
+        let consecutiveFailures = 0; // Contatore per i fallimenti consecutivi
+        let startValue = 1000.00; // Valore iniziale di Start
+        let nowValue = 1000.00; // Valore iniziale di Now
+        let unitsValue = 0.00; // Valore iniziale di Units
+        let plValue = 0.00; // Valore iniziale di P/L
+        let totalLosses = 0; // Somma di tutte le puntate perse nella sequenza corrente
+        let audioInitialized = false; // Flag per tracciare l'inizializzazione dell'audio
+        let highestValue = 1000.00; // Valore più alto raggiunto da Now
+        let lowestValue = 1000.00; // Valore più basso raggiunto da Now
+        let drawdownValue = 0.00; // Differenza tra Highest e Lowest
+        
+        const MAX_BEADS_PER_COLUMN_1 = 2;
+        const MAX_BEADS_PER_COLUMN_3 = 3;
+        const MAX_BEADS_PER_COLUMN_4 = 6;
+        const MAX_COLUMNS_1 = 10;
+        const MAX_COLUMNS_3 = 10;
+        const MAX_COLUMNS_4 = 10;
+        const MAX_BEADS_FIRST_ROAD = MAX_COLUMNS_1 * MAX_BEADS_PER_COLUMN_1;
+        const MAX_BEADS_THIRD_ROAD = MAX_COLUMNS_3 * MAX_BEADS_PER_COLUMN_3;
+        
+        // Funzione per inizializzare gli elementi DOM
+        function initializeElements() {
+            pButton = document.querySelector('.key-p');
+            bButton = document.querySelector('.key-b');
+            tButton = document.querySelector('.key-t');
+            undoButton = document.querySelector('.undo-button');
+            beadRoad1 = document.getElementById('bead-road-1');
+            beadRoad2 = document.getElementById('bead-road-2');
+            beadRoad3 = document.getElementById('bead-road-3');
+            beadRoad4 = document.getElementById('bead-road-4');
+            beadRoad5 = document.getElementById('bead-road-5');
+            playerAudio = document.getElementById('player-audio');
+            bankerAudio = document.getElementById('banker-audio');
+            bottomControllers = document.querySelectorAll('.bottom-controller');
+            dualControllerItems = document.querySelectorAll('.dual-controller-item');
+            whiteBgControllers = document.querySelectorAll('.bottom-controllers.white-bg .bottom-controller');
+            quadControllers = document.querySelectorAll('.quad-controller:not(.white-bg .quad-controller)');
+            whiteBgQuadControllers = document.querySelectorAll('.quad-controllers.white-bg .quad-controller');
+            triControllers = document.querySelectorAll('.tri-controller:not(.white-bg .tri-controller)');
+            whiteBgTriControllers = document.querySelectorAll('.tri-controllers.white-bg .tri-controller');
+            stakeValueElement = document.getElementById('stake-value');
+        }
+        
+        // Funzione per aggiornare i valori dei controller bianchi
+        function updateWhiteBgControllers() {
+            if (!whiteBgControllers || whiteBgControllers.length === 0) return;
+            
+            const firstController = whiteBgControllers[0];
+            let firstValue = firstController.textContent.trim();
+            
+            // Se il valore è vuoto, impostiamo 0.10
+            if (firstValue === '') {
+                firstValue = '0.10';
+                firstController.textContent = firstValue;
+            }
+            
+            // Convertiamo in numero, sostituendo la virgola con punto se necessario
+            let numValue = parseFloat(firstValue.replace(',', '.'));
+            
+            // Se non è un numero valido, impostiamo 0.10
+            if (isNaN(numValue)) {
+                numValue = 0.10;
+                firstController.textContent = numValue.toFixed(2);
+            }
+            
+            // Limitiamo il valore a un massimo di 99.99
+            if (numValue > 99.99) {
+                numValue = 99.99;
+                firstController.textContent = numValue.toFixed(2);
+            }
+            
+            // Aggiorna il secondo controller con lo stesso valore del primo
+            whiteBgControllers[1].textContent = numValue.toFixed(2);
+            
+            // Aggiorna il terzo controller con 3 volte il valore del primo
+            whiteBgControllers[2].textContent = (numValue * 3).toFixed(2);
+            
+            // Aggiorna i controller successivi con il doppio del valore del controller precedente
+            for (let i = 3; i < whiteBgControllers.length; i++) {
+                const prevValue = parseFloat(whiteBgControllers[i - 1].textContent.replace(',', '.')) || 0;
+                whiteBgControllers[i].textContent = (prevValue * 2).toFixed(2);
+            }
+        }
+        
+        // Funzione per aggiornare il valore dello Stake
+        function updateStakeValue() {
+            if (whiteBgControllers && whiteBgControllers[currentStepIndex]) {
+                const currentValue = whiteBgControllers[currentStepIndex].textContent.trim();
+                if (stakeValueElement) {
+                    stakeValueElement.textContent = currentValue;
+                }
+            }
+        }
+        
+        // Funzione per aggiornare i valori dinamici (Now, Units, P/L, Highest, Lowest, Drawdown)
+        function updateDynamicValues() {
+            // Calcola il P/L (Now - Start)
+            plValue = nowValue - startValue;
+            
+            // Calcola le unità dividendo il P/L per il valore Base
+            const baseValue = whiteBgControllers && whiteBgControllers[0] ? 
+                parseFloat(whiteBgControllers[0].textContent.replace(',', '.')) || 0 : 0;
+                
+            if (baseValue > 0) {
+                // Calcola il valore esatto delle unità
+                unitsValue = plValue / baseValue;
+                // Arrotonda al numero intero più vicino
+                unitsValue = Math.round(unitsValue);
+            } else {
+                unitsValue = 0;
+            }
+            
+            // Aggiorna i valori massimi e minimi raggiunti da Now
+            if (nowValue > highestValue) {
+                highestValue = nowValue;
+            }
+            if (nowValue < lowestValue) {
+                lowestValue = nowValue;
+            }
+            
+            // Calcola il drawdown (differenza tra Highest e Lowest)
+            drawdownValue = highestValue - lowestValue;
+            
+            // Aggiorna i valori nei controller con controlli di sicurezza
+            if (whiteBgQuadControllers && whiteBgQuadControllers.length >= 4) {
+                whiteBgQuadControllers[1].textContent = nowValue.toFixed(2);
+                whiteBgQuadControllers[2].textContent = Math.floor(unitsValue).toFixed(0);
+                whiteBgQuadControllers[3].textContent = plValue.toFixed(2);
+            }
+            
+            // Aggiorna i valori di Highest, Lowest e Drawdown con controlli di sicurezza
+            if (whiteBgTriControllers && whiteBgTriControllers.length >= 3) {
+                whiteBgTriControllers[0].textContent = highestValue.toFixed(2);
+                whiteBgTriControllers[1].textContent = lowestValue.toFixed(2);
+                whiteBgTriControllers[2].textContent = drawdownValue.toFixed(2);
+            }
+        }
+        
+        // Funzione per impostare lo stato di attesa del controller dual
+        function setDualControllerWaiting() {
+            const dualControllerItem = document.querySelector('.dual-controller-item[data-dual-index="0"]');
+            if (!dualControllerItem) return;
+            
+            const suggestionContainer = dualControllerItem.querySelector('.suggestion-container-controller');
+            if (!suggestionContainer) return;
+            
+            dualControllerItem.classList.remove('banker', 'player');
+            dualControllerItem.classList.add('waiting');
+            
+            suggestionContainer.innerHTML = `
+                <div style="color: white; font-family: 'Comfortaa', sans-serif; font-weight: 700; font-size: 23px; text-shadow: 0 0 5px rgba(0,0,0,0.8);">W A I T</div>
+            `;
+        }
+        
+        // Funzione per inizializzare gli event listener
+        function initializeEventListeners() {
+            // Event listener per i controller in basso
+            bottomControllers.forEach((controller, index) => {
+                controller.addEventListener('click', function() {
+                    // Rimuoviamo la classe active da tutti i controller
+                    bottomControllers.forEach(c => c.classList.remove('active'));
+                    
+                    // Aggiungiamo la classe active al controller cliccato
+                    this.classList.add('active');
+                    activeBottomController = index;
+                    
+                    // Eseguiamo un'azione in base al controller selezionato
+                    playSound(400 + index * 100, 100, 0.3);
+                });
+            });
+            
+            // Event listener per i controller con sfondo bianco (solo per il primo)
+            whiteBgControllers.forEach((controller, index) => {
+                // Saltiamo i controller non primi perché sono disabilitati
+                if (index !== 0) return;
+                
+                controller.addEventListener('click', function() {
+                    // Rimuoviamo la classe active da tutti i controller
+                    whiteBgControllers.forEach(c => c.classList.remove('active'));
+                    
+                    // Aggiungiamo la classe active al controller cliccato
+                    this.classList.add('active');
+                    activeWhiteBgController = index;
+                    
+                    // Eseguiamo un'azione in base al controller selezionato
+                    playSound(350 + index * 70, 100, 0.3);
+                });
+                
+                // Aggiungiamo event listener per l'input sul primo controller (contenteditable)
+                if (index === 0) {
+                    // Variabile per tracciare lo stato precedente
+                    let previousValue = controller.textContent;
+                    
+                    // Aggiungiamo l'evento click per azzerare il valore
+                    controller.addEventListener('click', function() {
+                        // Se il valore è 0.10, azzeriamolo per permettere una nuova digitazione
+                        if (this.textContent.trim() === '0.10') {
+                            this.textContent = '';
+                        }
+                        // Mettiamo il focus sul controller per permettere l'immissione diretta
+                        this.focus();
+                    });
+                    
+                    // Aggiungiamo l'evento input per gestire la digitazione
+                    controller.addEventListener('input', function() {
+                        // Otteniamo il valore corrente
+                        let currentValue = this.textContent.trim();
+                        
+                        // Se il valore è vuoto, non facciamo nulla
+                        if (currentValue === '') {
+                            return;
+                        }
+                        
+                        // Sostituiamo la virgola con punto per la validazione
+                        currentValue = currentValue.replace(',', '.');
+                        
+                        // Controlliamo se il valore è un numero valido (con al massimo un punto decimale)
+                        const regex = /^\d*\.?\d*$/;
+                        if (!regex.test(currentValue)) {
+                            // Se non è valido, ripristiniamo il valore precedente
+                            this.textContent = previousValue;
+                            return;
+                        }
+                        
+                        // Se il valore inizia con "." lo trasformiamo in "0."
+                        if (currentValue.startsWith('.')) {
+                            currentValue = '0' + currentValue;
+                        }
+                        
+                        // Aggiorniamo il valore precedente
+                        previousValue = currentValue;
+                    });
+                    
+                    // Aggiungiamo l'evento blur per formattare il valore quando il campo perde il focus
+                    controller.addEventListener('blur', function() {
+                        let currentValue = this.textContent.trim();
+                        
+                        // Se il valore è vuoto, impostiamo 0.10
+                        if (currentValue === '') {
+                            currentValue = '0.10';
+                        } else {
+                            // Convertiamo in numero, sostituendo la virgola con punto se necessario
+                            let numValue = parseFloat(currentValue.replace(',', '.'));
+                            
+                            // Se non è un numero valido, impostiamo 0.10
+                            if (isNaN(numValue)) {
+                                numValue = 0.10;
+                            }
+                            
+                            // Limitiamo il valore a un massimo di 99.99
+                            if (numValue > 99.99) {
+                                numValue = 99.99;
+                            }
+                            
+                            // Formattiamo a due decimali
+                            currentValue = numValue.toFixed(2);
+                        }
+                        
+                        this.textContent = currentValue;
+                        previousValue = currentValue;
+                        
+                        // Aggiorniamo gli altri controller
+                        updateWhiteBgControllers();
+                        
+                        // Aggiorniamo anche il valore dello Stake
+                        updateStakeValue();
+                        
+                        // Aggiorniamo i valori dinamici
+                        updateDynamicValues();
+                    });
+                    
+                    // Impediamo l'inserimento di caratteri non numerici
+                    controller.addEventListener('keydown', function(e) {
+                        // Permettiamo solo numeri, punto, virgola, backspace, delete, frecce e tab
+                        const allowedKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', ',', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter'];
+                        if (!allowedKeys.includes(e.key)) {
+                            e.preventDefault();
+                        }
+                        
+                        // Permettiamo solo un punto decimale (controlliamo sia punto che virgola)
+                        if ((e.key === '.' || e.key === ',') && (this.textContent.includes('.') || this.textContent.includes(','))) {
+                            e.preventDefault();
+                        }
+                        
+                        // Se premiamo Enter, simuliamo l'evento blur
+                        if (e.key === 'Enter') {
+                            this.blur();
+                        }
+                    });
+                }
+            });
+            
+            // Event listener per il controller Start (contenteditable)
+            if (whiteBgQuadControllers && whiteBgQuadControllers.length > 0) {
+                const startController = whiteBgQuadControllers[0];
+                let previousStartValue = startController.textContent;
+                
+                startController.addEventListener('click', function() {
+                    // Se il valore è 1000.00, azzeriamolo per permettere una nuova digitazione
+                    if (this.textContent.trim() === '1000.00') {
+                        this.textContent = '';
+                    }
+                    // Mettiamo il focus sul controller per permettere l'immissione diretta
+                    this.focus();
+                });
+                
+                startController.addEventListener('input', function() {
+                    // Otteniamo il valore corrente
+                    let currentValue = this.textContent.trim();
+                    
+                    // Se il valore è vuoto, non facciamo nulla
+                    if (currentValue === '') {
+                        return;
+                    }
+                    
+                    // Sostituiamo la virgola con punto per la validazione
+                    currentValue = currentValue.replace(',', '.');
+                    
+                    // Controlliamo se il valore è un numero valido (con al massimo un punto decimale)
+                    const regex = /^\d*\.?\d*$/;
+                    if (!regex.test(currentValue)) {
+                        // Se non è valido, ripristiniamo il valore precedente
+                        this.textContent = previousStartValue;
+                        return;
+                    }
+                    
+                    // Se il valore inizia con "." lo trasformiamo in "0."
+                    if (currentValue.startsWith('.')) {
+                        currentValue = '0' + currentValue;
+                    }
+                    
+                    // Aggiorniamo il valore precedente
+                    previousStartValue = currentValue;
+                });
+                
+                startController.addEventListener('blur', function() {
+                    let currentValue = this.textContent.trim();
+                    
+                    // Se il valore è vuoto, impostiamo 1000.00
+                    if (currentValue === '') {
+                        currentValue = '1000.00';
+                    } else {
+                        // Convertiamo in numero, sostituendo la virgola con punto se necessario
+                        let numValue = parseFloat(currentValue.replace(',', '.'));
+                        
+                        // Se non è un numero valido, impostiamo 1000.00
+                        if (isNaN(numValue)) {
+                            numValue = 1000.00;
+                        }
+                        
+                        // Formattiamo a due decimali
+                        currentValue = numValue.toFixed(2);
+                    }
+                    
+                    this.textContent = currentValue;
+                    previousStartValue = currentValue;
+                    
+                    // Aggiorniamo il valore di Start
+                    startValue = parseFloat(currentValue);
+                    
+                    // Se il nuovo valore di Start è diverso dal valore attuale di Now,
+                    // potremmo dover aggiornare anche i valori massimi e minimi
+                    if (startValue !== nowValue) {
+                        nowValue = startValue;
+                        highestValue = nowValue;
+                        lowestValue = nowValue;
+                    }
+                    
+                    // Aggiorna i valori dinamici
+                    updateDynamicValues();
+                });
+                
+                startController.addEventListener('keydown', function(e) {
+                    // Permettiamo solo numeri, punto, virgola, backspace, delete, frecce e tab
+                    const allowedKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', ',', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter'];
+                    if (!allowedKeys.includes(e.key)) {
+                        e.preventDefault();
+                    }
+                    
+                    // Permettiamo solo un punto decimale (controlliamo sia punto che virgola)
+                    if ((e.key === '.' || e.key === ',') && (this.textContent.includes('.') || this.textContent.includes(','))) {
+                        e.preventDefault();
+                    }
+                    
+                    // Se premiamo Enter, simuliamo l'evento blur
+                    if (e.key === 'Enter') {
+                        this.blur();
+                    }
+                });
+            }
+            
+            // Event listener per i tasti P, B, T
+            pButton.addEventListener('click', function() {
+                if (isResetPending) return;
+                console.log('Tasto P premuto');
+                playSound(700, 100, 0.5);
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                if (waitingForInput) {
+                    checkSuggestion('p');
+                }
+                
+                totalDigits++;
+                addBeadToRoad1('p');
+                addBeadToRoad3('p');
+                addBeadToRoad4('p');
+            });
+            
+            bButton.addEventListener('click', function() {
+                if (isResetPending) return;
+                console.log('Tasto B premuto');
+                playSound(500, 100, 0.5);
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                if (waitingForInput) {
+                    checkSuggestion('b');
+                }
+                
+                totalDigits++;
+                addBeadToRoad1('b');
+                addBeadToRoad3('b');
+                addBeadToRoad4('b');
+            });
+            
+            tButton.addEventListener('click', function() {
+                if (isResetPending) return;
+                console.log('Tasto T premuto');
+                playSound(600, 100, 0.5);
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                totalDigits++;
+                addBeadToRoad4('t');
+            });
+            
+            // Event listener per il tasto Undo/Reset
+            undoButton.addEventListener('mousedown', function(e) {
+                if (isResetPending) return;
+                e.preventDefault();
+                isLongPress = false;
+                pressTimer = setTimeout(() => {
+                    isLongPress = true;
+                    resetBeadRoad();
+                }, 800);
+            });
+            
+            undoButton.addEventListener('mouseup', function(e) {
+                if (isResetPending) return;
+                e.preventDefault();
+                clearTimeout(pressTimer);
+                if (!isLongPress) {
+                    removeLastBead();
+                }
+            });
+            
+            undoButton.addEventListener('mouseleave', function(e) {
+                if (isResetPending) return;
+                e.preventDefault();
+                clearTimeout(pressTimer);
+            });
+            
+            undoButton.addEventListener('touchstart', function(e) {
+                if (isResetPending) return;
+                e.preventDefault();
+                isLongPress = false;
+                pressTimer = setTimeout(() => {
+                    isLongPress = true;
+                    resetBeadRoad();
+                }, 800);
+            });
+            
+            undoButton.addEventListener('touchend', function(e) {
+                if (isResetPending) return;
+                e.preventDefault();
+                clearTimeout(pressTimer);
+                if (!isLongPress) {
+                    removeLastBead();
+                }
+            });
+        }
+        
+        function checkAudioFiles() {
+            if (!playerAudio || !bankerAudio) return;
+            
+            playerAudio.src = PLAYER_AUDIO_URL;
+            bankerAudio.src = BANKER_AUDIO_URL;
+            playerAudio.volume = 1.0;
+            bankerAudio.volume = 1.0;
+            playerAudio.load();
+            bankerAudio.load();
+            audioFilesLoaded = true;
+            console.log(`Volume Player: ${playerAudio.volume}, Volume Banker: ${bankerAudio.volume}`);
+            console.log("File audio configurati da GitHub Raw con volume al massimo");
+        }
+        
+        function initializeFourthBeadRoad() {
+            if (!beadRoad4) return;
+            
+            const columnElements = beadRoad4.querySelectorAll('.bead-column');
+            columns4 = Array.from(columnElements);
+        }
+        
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const silentOscillator = audioContext.createOscillator();
+                const silentGain = audioContext.createGain();
+                silentOscillator.connect(silentGain);
+                silentGain.connect(audioContext.destination);
+                silentOscillator.type = 'sine';
+                silentOscillator.frequency.value = 1;
+                silentGain.gain.value = 0.001;
+                silentOscillator.start();
+                silentOscillator.stop(audioContext.currentTime + 0.001);
+            }
+        }
+        
+        function playSound(frequency = 440, duration = 100, volume = 0.15) {
+            initAudio();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.type = 'sine';
+            oscillator.frequency.value = frequency;
+            gainNode.gain.value = volume;
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration / 1000);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration / 1000);
+        }
+        
+        function createBead(type) {
+            const bead = document.createElement('div');
+            bead.className = `bead bead-${type}`;
+            bead.textContent = type.toUpperCase();
+            return bead;
+        }
+        
+        function createColumn1() {
+            if (!beadRoad1) return null;
+            
+            const column = document.createElement('div');
+            column.className = 'bead-column';
+            beadRoad1.appendChild(column);
+            columns1.push(column);
+            
+            setTimeout(() => {
+                beadRoad1.scrollLeft = beadRoad1.scrollWidth;
+            }, 10);
+            
+            return column;
+        }
+        
+        function createColumn3() {
+            if (!beadRoad3) return null;
+            
+            const column = document.createElement('div');
+            column.className = 'bead-column';
+            beadRoad3.appendChild(column);
+            columns3.push(column);
+            
+            setTimeout(() => {
+                beadRoad3.scrollLeft = beadRoad3.scrollWidth;
+            }, 10);
+            
+            return column;
+        }
+        
+        function isFirstRoadCompleted() {
+            return columns1.length === MAX_COLUMNS_1 && 
+                   columns1[columns1.length - 1].children.length === MAX_BEADS_PER_COLUMN_1;
+        }
+        
+        function isThirdRoadCompleted() {
+            return columns3.length === MAX_COLUMNS_3 && 
+                   columns3[columns3.length - 1].children.length === MAX_BEADS_PER_COLUMN_3;
+        }
+        
+        // Funzione per confrontare due colonne e restituire sempre un emoji
+        function compareColumns(columnA, columnB) {
+            const minLength = Math.min(columnA.children.length, columnB.children.length);
+            
+            // Controlliamo se ci sono coppie diverse
+            let hasDifferentPair = false;
+            
+            for (let i = 0; i < minLength; i++) {
+                const beadA = columnA.children[i];
+                const beadB = columnB.children[i];
+                
+                const isBeadAP = beadA.classList.contains('bead-p');
+                const isBeadBP = beadB.classList.contains('bead-p');
+                const isBeadAB = beadA.classList.contains('bead-b');
+                const isBeadBB = beadB.classList.contains('bead-b');
+                
+                // Se troviamo una coppia diversa (P e B o B e P)
+                if ((isBeadAP && isBeadBB) || (isBeadAB && isBeadBP)) {
+                    hasDifferentPair = true;
+                    break; // Basta una coppia diversa per non mostrare ❌
+                }
+            }
+            
+            // Se le colonne hanno la stessa lunghezza e non ci sono coppie diverse, mostriamo ❌
+            if (!hasDifferentPair && columnA.children.length === columnB.children.length) {
+                return '❌';
+            }
+            
+            // Altrimenti mostriamo sempre 🟢 (se ci sono coppie diverse o se le colonne hanno lunghezze diverse)
+            return '🟢';
+        }
+        
+        // MODIFICATA: Funzione per aggiornare la bead road 2 con la logica degli emoji
+        function updateSecondBeadRoad() {
+            if (!beadRoad2) return;
+            
+            // Se c'è un suggerimento attivo, non facciamo nulla perché l'emoji è già stata aggiunta da checkSuggestion
+            if (waitingForInput) {
+                return;
+            }
+
+            // Non svuotiamo la bead road, ma controlliamo se dobbiamo aggiungere un emoji ⚪
+            if (columns1.length === 0) {
+                return;
+            }
+            
+            const lastColumn = columns1[columns1.length - 1];
+            
+            // Caso 3: Se l'ultima colonna ha esattamente un elemento e non c'è una colonna successiva (con almeno un elemento)
+            if (lastColumn.children.length === 1) {
+                // Controlla se esiste già una colonna successiva (con almeno un elemento)
+                let hasNewColumn = false;
+                if (columns1.length > 1) {
+                    const prevColumn = columns1[columns1.length - 2];
+                    if (prevColumn.children.length > 0) {
+                        hasNewColumn = true;
+                    }
+                }
+
+                if (!hasNewColumn) {
+                    // Controlliamo se c'è già un emoji ⚪ nella bead road
+                    let hasWhiteCircle = false;
+                    for (let i = 0; i < beadRoad2.children.length; i++) {
+                        if (beadRoad2.children[i].textContent === '⚪') {
+                            hasWhiteCircle = true;
+                            break;
+                        }
+                    }
+                    
+                    // Se non c'è già un emoji ⚪, aggiungiamolo
+                    if (!hasWhiteCircle) {
+                        const emojiElement = document.createElement('div');
+                        emojiElement.className = 'comparison-emoji';
+                        emojiElement.textContent = '⚪';
+                        beadRoad2.appendChild(emojiElement);
+
+                        // Auto-scroll per mostrare gli emoji più recenti
+                        setTimeout(() => {
+                            beadRoad2.scrollLeft = beadRoad2.scrollWidth;
+                        }, 50);
+                    }
+
+                    return;
+                }
+            }
+            
+            // Se ci sono almeno due colonne e l'ultima ha almeno un elemento
+            if (columns1.length >= 2) {
+                const columnA = columns1[columns1.length - 2]; // La penultima colonna
+                const columnB = columns1[columns1.length - 1]; // L'ultima colonna
+                
+                // Se entrambe le colonne hanno almeno un elemento, confrontale
+                if (columnA.children.length > 0 && columnB.children.length > 0) {
+                    const emoji = compareColumns(columnA, columnB);
+                    
+                    // Controlliamo se l'emoji è già presente nella bead road
+                    let emojiExists = false;
+                    for (let i = 0; i < beadRoad2.children.length; i++) {
+                        if (beadRoad2.children[i].textContent === emoji) {
+                            emojiExists = true;
+                            break;
+                        }
+                    }
+                    
+                    // Se l'emoji non è già presente, aggiungiamola
+                    if (!emojiExists) {
+                        const emojiElement = document.createElement('div');
+                        emojiElement.className = 'comparison-emoji';
+                        emojiElement.textContent = emoji;
+                        beadRoad2.appendChild(emojiElement);
+                    }
+                }
+            }
+            
+            // Auto-scroll per mostrare gli emoji più recenti
+            setTimeout(() => {
+                beadRoad2.scrollLeft = beadRoad2.scrollWidth;
+            }, 50);
+            
+            // Dopo aver aggiornato la bead road, controlliamo l'ultimo emoji
+            updateStepAfterBead();
+        }
+        
+        function updateFifthBeadRoad() {
+            if (!beadRoad5) return;
+            
+            beadRoad5.innerHTML = '';
+            
+            if (columns3.length < 2) {
+                return;
+            }
+            
+            for (let i = 0; i < columns3.length - 1; i++) {
+                const columnA = columns3[i];
+                const columnB = columns3[i + 1];
+                
+                const emoji = compareColumns(columnA, columnB);
+                
+                // Aggiungiamo sempre l'emoji perché compareColumns restituisce sempre un valore
+                const emojiElement = document.createElement('div');
+                emojiElement.className = 'comparison-emoji';
+                emojiElement.textContent = emoji;
+                
+                beadRoad5.appendChild(emojiElement);
+            }
+            
+            // Auto-scroll per mostrare gli emoji più recenti
+            setTimeout(() => {
+                beadRoad5.scrollLeft = beadRoad5.scrollWidth;
+            }, 50);
+        }
+        
+        function resetFirstBeadRoad() {
+            let lastColumnContent = [];
+            if (columns1.length > 0) {
+                const lastColumn = columns1[columns1.length - 1];
+                for (let i = 0; i < lastColumn.children.length; i++) {
+                    if (lastColumn.children[i].classList.contains('bead-p')) {
+                        lastColumnContent.push('p');
+                    } else if (lastColumn.children[i].classList.contains('bead-b')) {
+                        lastColumnContent.push('b');
+                    }
+                }
+            }
+            
+            if (beadRoad1) {
+                beadRoad1.innerHTML = '';
+            }
+            beadHistory1 = [];
+            columns1 = [];
+            if (beadRoad2) {
+                beadRoad2.innerHTML = '';
+            }
+            firstRoadCompleted = false;
+            
+            if (lastColumnContent.length > 0 && beadRoad1) {
+                const newColumn = createColumn1();
+                for (let i = 0; i < lastColumnContent.length; i++) {
+                    const bead = createBead(lastColumnContent[i]);
+                    // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella prima bead road
+                    bead.textContent = lastColumnContent[i].toUpperCase();
+                    newColumn.appendChild(bead);
+                    beadHistory1.push(lastColumnContent[i]);
+                }
+                
+                updateSecondBeadRoad();
+                
+                if (newColumn.children.length === 2) {
+                    lastSuggestionColumn = newColumn;
+                    suggestionIndex = 0;
+                    suggestionWon = false;
+                    waitingForInput = false;
+                    currentSuggestion = null;
+                    
+                    setTimeout(() => {
+                        showSuggestionPopup();
+                    }, 150);
+                }
+            }
+            
+            // Imposta il controller dual in stato di attesa
+            setDualControllerWaiting();
+        }
+        
+        function resetThirdBeadRoad() {
+            let lastColumnContent = [];
+            if (columns3.length > 0) {
+                const lastColumn = columns3[columns3.length - 1];
+                for (let i = 0; i < lastColumn.children.length; i++) {
+                    if (lastColumn.children[i].classList.contains('bead-p')) {
+                        lastColumnContent.push('p');
+                    } else if (lastColumn.children[i].classList.contains('bead-b')) {
+                        lastColumnContent.push('b');
+                    }
+                }
+            }
+            
+            if (beadRoad3) {
+                beadRoad3.innerHTML = '';
+            }
+            beadHistory3 = [];
+            columns3 = [];
+            if (beadRoad5) {
+                beadRoad5.innerHTML = '';
+            }
+            thirdRoadCompleted = false;
+            
+            if (lastColumnContent.length > 0 && beadRoad3) {
+                const newColumn = createColumn3();
+                for (let i = 0; i < lastColumnContent.length; i++) {
+                    const bead = createBead(lastColumnContent[i]);
+                    // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella terza bead road
+                    bead.textContent = lastColumnContent[i].toUpperCase();
+                    newColumn.appendChild(bead);
+                    beadHistory3.push(lastColumnContent[i]);
+                }
+                
+                updateFifthBeadRoad();
+            }
+        }
+        
+        function getOppositeSign(sign) {
+            if (sign === 'p') return 'b';
+            if (sign === 'b') return 'p';
+            return sign;
+        }
+        
+        function getSignName(sign) {
+            if (sign === 'p') return 'P L A Y E R';
+            if (sign === 'b') return 'B A N K E R';
+            if (sign === 't') return 'Tie';
+            return '';
+        }
+        
+        // Funzione per mostrare il suggerimento popup
+        function showSuggestionPopup() {
+            console.log("showSuggestionPopup chiamata");
+            
+            if (!lastSuggestionColumn || suggestionWon) {
+                console.log("Nessuna colonna di suggerimento o suggerimento già vinto");
+                return;
+            }
+
+            // Verifica se la colonna ha esattamente 2 elementi
+            if (lastSuggestionColumn.children.length !== 2) {
+                console.log("La colonna non ha esattamente 2 elementi, non mostro il suggerimento");
+                return;
+            }
+
+            if (suggestionIndex >= lastSuggestionColumn.children.length) {
+                console.log("Indice di suggerimento superato la lunghezza della colonna");
+                return;
+            }
+
+            const currentBead = lastSuggestionColumn.children[suggestionIndex];
+            let sign = '';
+            
+            if (currentBead.classList.contains('bead-p')) {
+                sign = 'p';
+            } else if (currentBead.classList.contains('bead-b')) {
+                sign = 'b';
+            }
+            
+            const oppositeSign = getOppositeSign(sign);
+            const oppositeSignName = getSignName(oppositeSign);
+
+            currentSuggestion = oppositeSign;
+            waitingForInput = true;
+
+            // Aggiorna anche il controller dual
+            const dualControllerItem = document.querySelector('.dual-controller-item[data-dual-index="0"]');
+            if (!dualControllerItem) return;
+            
+            const suggestionContainer = dualControllerItem.querySelector('.suggestion-container-controller');
+            if (!suggestionContainer) return;
+            
+            // Rimuovi le classi precedenti
+            dualControllerItem.classList.remove('banker', 'player', 'waiting');
+            
+            // Svuota il contenitore e aggiungi solo il suggerimento corrente
+            suggestionContainer.innerHTML = '';
+            
+            const suggestionDiv = document.createElement('div');
+            suggestionDiv.textContent = oppositeSignName;
+            suggestionDiv.style.width = '100%';
+            suggestionDiv.style.textAlign = 'center';
+            suggestionDiv.style.fontFamily = "'Comfortaa', sans-serif";
+            suggestionDiv.style.fontWeight = '700';
+            suggestionDiv.style.fontSize = '23px'; /* Aumentato di 2px da 21px a 23px */
+            suggestionDiv.style.color = '#FFFFFF';
+            suggestionDiv.style.textShadow = '0 0 5px rgba(0,0,0,0.8)';
+            
+            suggestionContainer.appendChild(suggestionDiv);
+            
+            // Applica lo stesso stile del popup principale
+            if (oppositeSignName === 'B A N K E R') {
+                dualControllerItem.classList.add('banker');
+            } else if (oppositeSignName === 'P L A Y E R') {
+                dualControllerItem.classList.add('player');
+            }
+            
+            // Carica i file audio se non sono già caricati
+            if (!audioFilesLoaded) {
+                checkAudioFiles();
+            }
+
+            // Inizializza l'audio contest se non è già stato fatto
+            if (!audioInitialized) {
+                initAudio();
+                audioInitialized = true;
+            }
+
+            // Riproduci l'audio appropriato
+            if (oppositeSign === 'p') {
+                try {
+                    playerAudio.volume = 1.0;
+                    playerAudio.currentTime = 0;
+                    const playPromise = playerAudio.play();
+
+                    if (playPromise !== undefined) {
+                        playPromise.then(_ => {
+                            console.log("Audio Player riprodotto con volume:", playerAudio.volume);
+                        })
+                        .catch(error => {
+                            console.error("Errore nella riproduzione dell'audio Player:", error);
+                        });
+                    }
+                } catch (error) {
+                    console.error("Errore nella riproduzione dell'audio Player:", error);
+                }
+            } else if (oppositeSign === 'b') {
+                try {
+                    bankerAudio.volume = 1.0;
+                    bankerAudio.currentTime = 0;
+                    const playPromise = bankerAudio.play();
+
+                    if (playPromise !== undefined) {
+                        playPromise.then(_ => {
+                            console.log("Audio Banker riprodotto con volume:", bankerAudio.volume);
+                        })
+                        .catch(error => {
+                            console.error("Errore nella riproduzione dell'audio Banker:", error);
+                        });
+                    }
+                } catch (error) {
+                    console.error("Errore nella riproduzione dell'audio Banker:", error);
+                }
+            }
+            
+            console.log("Suggerimento nel controller dual aggiornato");
+        }
+        
+        // MODIFICATA: Funzione per verificare il suggerimento
+        function checkSuggestion(sign) {
+            if (!waitingForInput || !currentSuggestion) return false;
+
+            const isCorrect = (sign === currentSuggestion);
+
+            // Aggiungi l'emoji appropriata alla bead road 2 senza svuotarla
+            if (beadRoad2) {
+                const emojiElement = document.createElement('div');
+                emojiElement.className = 'comparison-emoji';
+                if (isCorrect) {
+                    emojiElement.textContent = '🟢';
+                } else {
+                    emojiElement.textContent = '❌';
+                }
+                beadRoad2.appendChild(emojiElement);
+
+                // Auto-scroll per mostrare gli emoji più recenti
+                setTimeout(() => {
+                    beadRoad2.scrollLeft = beadRoad2.scrollWidth;
+                }, 50);
+            }
+
+            // Ottieni il valore della puntata corrente
+            const currentBetValue = whiteBgControllers && whiteBgControllers[currentStepIndex] ? 
+                parseFloat(whiteBgControllers[currentStepIndex].textContent.replace(',', '.')) || 0 : 0;
+            
+            if (isCorrect) {
+                // Resetta il contatore dei fallimenti consecutivi
+                consecutiveFailures = 0;
+                suggestionWon = true;
+                waitingForInput = false;
+                currentSuggestion = null;
+                
+                // In caso di vittoria, aggiungi solo la puntata corrente (restituzione) al valore "Now"
+                nowValue += currentBetValue;
+                
+                // Resetta anche la somma delle perdite
+                totalLosses = 0;
+                
+                // Aggiorna i valori dinamici
+                updateDynamicValues();
+            } else {
+                // Incrementa il contatore dei fallimenti consecutivi
+                consecutiveFailures++;
+                
+                // Aggiungi la puntata corrente alla somma delle perdite
+                totalLosses += currentBetValue;
+                
+                // Se l'utente perde, sottrai la puntata corrente dal valore "Now"
+                nowValue -= currentBetValue;
+                
+                // Aggiorna i valori dinamici
+                updateDynamicValues();
+            }
+
+            // Chiama la funzione per aggiornare lo step dopo l'aggiunta dell'emoji
+            updateStepAfterBead();
+
+            // Gestione dei suggerimenti
+            if (isCorrect && suggestionIndex === 0) {
+                // Vittoria al primo colpo: mostriamo "WAIT" e non mostriamo il secondo suggerimento
+                waitingForInput = false;
+                currentSuggestion = null;
+                setDualControllerWaiting();
+                
+                // Resetta il flag per la prossima colonna
+                suggestionWon = false;
+            } else {
+                // Incrementiamo suggestionIndex per passare al prossimo suggerimento
+                suggestionIndex++;
+
+                if (suggestionIndex < lastSuggestionColumn.children.length) {
+                    // Mostriamo il prossimo suggerimento (per l'elemento suggestionIndex)
+                    setTimeout(() => {
+                        showSuggestionPopup();
+                    }, 1000);
+                } else {
+                    // Non ci sono più suggerimenti per questa colonna
+                    waitingForInput = false;
+                    currentSuggestion = null;
+                    
+                    // Controlliamo se nel frattempo si è creata una nuova colonna di due elementi
+                    const lastColumn = columns1[columns1.length - 1];
+                    if (lastColumn && lastColumn.children.length === 2 && lastColumn !== lastSuggestionColumn) {
+                        // Se sì, prepariamo immediatamente i nuovi suggerimenti senza mostrare "WAIT"
+                        lastSuggestionColumn = lastColumn;
+                        suggestionIndex = 0;
+                        suggestionWon = false;
+                        waitingForInput = false;
+                        currentSuggestion = null;
+
+                        setTimeout(() => {
+                            showSuggestionPopup();
+                        }, 150);
+                    }
+                    // NOTA: Non mostriamo "WAIT" in questo caso, anche se non c'è una nuova colonna
+                    // Il sistema rimarrà senza suggerimenti finché non viene creata una nuova colonna
+                }
+            }
+
+            return isCorrect;
+        }
+        
+        // Funzione per preparare la prossima colonna
+        function prepareNextColumn() {
+            if (columns1.length === 0) {
+                return;
+            }
+
+            const lastColumn = columns1[columns1.length - 1];
+
+            // Mostra suggerimento solo se la colonna ha esattamente 2 elementi
+            if (lastColumn.children && lastColumn.children.length === 2) {
+                // Verifica se c'è già un suggerimento attivo
+                if (waitingForInput) {
+                    console.log("Suggerimento già in attesa, non ne preparo un altro");
+                    return;
+                }
+                
+                lastSuggestionColumn = lastColumn;
+                suggestionIndex = 0;
+                suggestionWon = false;
+                waitingForInput = false;
+                currentSuggestion = null;
+
+                setTimeout(() => {
+                    showSuggestionPopup();
+                }, 150);
+            }
+        }
+        
+        function addBeadToRoad1(type) {
+            if (type === 't') {
+                return;
+            }
+            
+            if (columns1.length === MAX_COLUMNS_1 && 
+                columns1[columns1.length - 1].children.length === MAX_BEADS_PER_COLUMN_1 - 1) {
+                
+                const lastColumn = columns1[columns1.length - 1];
+                const bead = createBead(type);
+                // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella prima bead road
+                bead.textContent = type.toUpperCase();
+                lastColumn.appendChild(bead);
+                beadHistory1.push(type);
+                
+                updateSecondBeadRoad();
+                
+                setTimeout(() => {
+                    if (beadRoad1) {
+                        beadRoad1.scrollLeft = beadRoad1.scrollWidth;
+                    }
+                }, 50);
+                
+                isResetPending = true;
+                
+                setTimeout(() => {
+                    resetFirstBeadRoad();
+                    isResetPending = false;
+                }, 1000);
+                
+                return;
+            }
+            
+            if (columns1.length === 0) {
+                const newColumn = createColumn1();
+                if (newColumn) {
+                    const bead = createBead(type);
+                    // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella prima bead road
+                    bead.textContent = type.toUpperCase();
+                    newColumn.appendChild(bead);
+                    beadHistory1.push(type);
+                }
+            } else {
+                const lastColumn = columns1[columns1.length - 1];
+                
+                if (lastColumn.children.length >= MAX_BEADS_PER_COLUMN_1) {
+                    if (columns1.length >= MAX_COLUMNS_1) {
+                        firstRoadCompleted = true;
+                        return;
+                    }
+                    
+                    const newColumn = createColumn1();
+                    if (newColumn) {
+                        const bead = createBead(type);
+                        // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella prima bead road
+                        bead.textContent = type.toUpperCase();
+                        newColumn.appendChild(bead);
+                        beadHistory1.push(type);
+                    }
+                } else {
+                    const bead = createBead(type);
+                    // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella prima bead road
+                    bead.textContent = type.toUpperCase();
+                    lastColumn.appendChild(bead);
+                    beadHistory1.push(type);
+                }
+            }
+            
+            if (beadRoad1) {
+                beadRoad1.scrollLeft = beadRoad1.scrollWidth;
+            }
+            updateSecondBeadRoad();
+            
+            const lastColumn = columns1[columns1.length - 1];
+            if (lastColumn.children.length === 2) {
+                setTimeout(() => {
+                    prepareNextColumn();
+                }, 150);
+            }
+            
+            if (isFirstRoadCompleted()) {
+                firstRoadCompleted = true;
+            }
+        }
+        
+        function addBeadToRoad3(type) {
+            if (type === 't') {
+                return;
+            }
+            
+            if (columns3.length === MAX_COLUMNS_3 && 
+                columns3[columns3.length - 1].children.length === MAX_BEADS_PER_COLUMN_3 - 1) {
+                
+                const lastColumn = columns3[columns3.length - 1];
+                const bead = createBead(type);
+                // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella terza bead road
+                bead.textContent = type.toUpperCase();
+                lastColumn.appendChild(bead);
+                beadHistory3.push(type);
+                
+                updateFifthBeadRoad();
+                
+                setTimeout(() => {
+                    if (beadRoad3) {
+                        beadRoad3.scrollLeft = beadRoad3.scrollWidth;
+                    }
+                }, 50);
+                
+                isResetPending = true;
+                
+                setTimeout(() => {
+                    resetThirdBeadRoad();
+                    isResetPending = false;
+                }, 1000);
+                
+                return;
+            }
+            
+            if (columns3.length === 0) {
+                const newColumn = createColumn3();
+                if (newColumn) {
+                    const bead = createBead(type);
+                    // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella terza bead road
+                    bead.textContent = type.toUpperCase();
+                    newColumn.appendChild(bead);
+                    beadHistory3.push(type);
+                }
+            } else {
+                const lastColumn = columns3[columns3.length - 1];
+                
+                if (lastColumn.children.length >= MAX_BEADS_PER_COLUMN_3) {
+                    if (columns3.length >= MAX_COLUMNS_3) {
+                        thirdRoadCompleted = true;
+                        return;
+                    }
+                    
+                    const newColumn = createColumn3();
+                    if (newColumn) {
+                        const bead = createBead(type);
+                        // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella terza bead road
+                        bead.textContent = type.toUpperCase();
+                        newColumn.appendChild(bead);
+                        beadHistory3.push(type);
+                    }
+                } else {
+                    const bead = createBead(type);
+                    // MODIFICA: Impostiamo il testo per mostrare le lettere P e B nella terza bead road
+                    bead.textContent = type.toUpperCase();
+                    lastColumn.appendChild(bead);
+                    beadHistory3.push(type);
+                }
+            }
+            
+            if (beadRoad3) {
+                beadRoad3.scrollLeft = beadRoad3.scrollWidth;
+            }
+            updateFifthBeadRoad();
+            
+            if (isThirdRoadCompleted()) {
+                thirdRoadCompleted = true;
+            }
+        }
+        
+        function addBeadToRoad4(type) {
+            if (!beadRoad4) return;
+            
+            let targetColumn = null;
+            let columnIndex = -1;
+            
+            for (let i = 0; i < columns4.length; i++) {
+                if (columns4[i].children.length < MAX_BEADS_PER_COLUMN_4) {
+                    targetColumn = columns4[i];
+                    columnIndex = i;
+                    break;
+                }
+            }
+            
+            if (targetColumn === null) {
+                while (columns4[0].children.length > 0) {
+                    columns4[0].removeChild(columns4[0].firstChild);
+                }
+                
+                for (let i = 0; i < columns4.length - 1; i++) {
+                    while (columns4[i + 1].children.length > 0) {
+                        const bead = columns4[i + 1].firstChild;
+                        columns4[i].appendChild(bead);
+                    }
+                }
+                
+                targetColumn = columns4[columns4.length - 1];
+                columnIndex = columns4.length - 1;
+            }
+            
+            const bead = createBead(type);
+            targetColumn.appendChild(bead);
+            beadHistory4.push(type);
+            
+            beadRoad4.scrollLeft = beadRoad4.scrollWidth;
+        }
+        
+        function removeLastBead() {
+            if (isProcessing || isResetPending) return;
+            isProcessing = true;
+            
+            playSound(800, 150, 0.4);
+            
+            if (beadHistory4.length > 0) {
+                beadHistory4.pop();
+                
+                let lastNonEmptyColumn = -1;
+                for (let i = columns4.length - 1; i >= 0; i--) {
+                    if (columns4[i].children.length > 0) {
+                        lastNonEmptyColumn = i;
+                        break;
+                    }
+                }
+                
+                if (lastNonEmptyColumn !== -1) {
+                    const lastColumn = columns4[lastNonEmptyColumn];
+                    lastColumn.removeChild(lastColumn.lastChild);
+                }
+            }
+            
+            if (beadHistory3.length > 0) {
+                beadHistory3.pop();
+                
+                let lastNonEmptyColumn = -1;
+                for (let i = columns3.length - 1; i >= 0; i--) {
+                    if (columns3[i].children.length > 0) {
+                        lastNonEmptyColumn = i;
+                        break;
+                    }
+                }
+                
+                if (lastNonEmptyColumn !== -1) {
+                    const lastColumn = columns3[lastNonEmptyColumn];
+                    lastColumn.removeChild(lastColumn.lastChild);
+                    
+                    if (lastColumn.children.length === 0) {
+                        if (beadRoad3) {
+                            beadRoad3.removeChild(lastColumn);
+                        }
+                        columns3.pop();
+                    }
+                }
+                
+                updateFifthBeadRoad();
+            }
+            
+            if (!firstRoadCompleted && beadHistory1.length > 0) {
+                beadHistory1.pop();
+                
+                const lastColumn = columns1[columns1.length - 1];
+                if (lastColumn && lastColumn.children.length > 0) {
+                    lastColumn.removeChild(lastColumn.lastChild);
+                    
+                    if (lastColumn.children.length === 0) {
+                        if (beadRoad1) {
+                            beadRoad1.removeChild(lastColumn);
+                        }
+                        columns1.pop();
+                    }
+                }
+                
+                updateSecondBeadRoad();
+            }
+            
+            if (totalDigits > 0) {
+                totalDigits--;
+            }
+            
+            // Se non ci sono più suggerimenti attivi, imposta il controller dual in stato di attesa
+            if (!waitingForInput) {
+                setDualControllerWaiting();
+            }
+            
+            // Aggiorna i valori dinamici
+            updateDynamicValues();
+            
+            setTimeout(() => {
+                isProcessing = false;
+            }, 300);
+        }
+        
+        function resetBeadRoad() {
+            if (isProcessing || isResetPending) return;
+            isProcessing = true;
+            
+            playSound(1000, 200, 0.4);
+            
+            beadHistory1 = [];
+            beadHistory3 = [];
+            beadHistory4 = [];
+            
+            if (beadRoad1) {
+                beadRoad1.innerHTML = '';
+            }
+            if (beadRoad2) {
+                beadRoad2.innerHTML = '';
+            }
+            if (beadRoad3) {
+                beadRoad3.innerHTML = '';
+            }
+            if (beadRoad5) {
+                beadRoad5.innerHTML = '';
+            }
+            
+            columns4.forEach(column => {
+                while (column.children.length > 0) {
+                    column.removeChild(column.firstChild);
+                }
+            });
+            
+            columns1 = [];
+            columns3 = [];
+            firstRoadCompleted = false;
+            thirdRoadCompleted = false;
+            totalDigits = 0;
+            
+            lastSuggestionColumn = null;
+            suggestionIndex = 0;
+            suggestionWon = false;
+            waitingForInput = false;
+            currentSuggestion = null;
+            consecutiveFailures = 0; // Resetta il contatore dei fallimenti consecutivi
+            totalLosses = 0; // Resetta la somma delle perdite
+            
+            // Rimuoviamo la selezione dai controller in basso
+            if (bottomControllers) {
+                bottomControllers.forEach(c => c.classList.remove('active'));
+            }
+            activeBottomController = null;
+            
+            // Rimuoviamo la selezione dal controller con due elementi
+            if (dualControllerItems) {
+                dualControllerItems.forEach(i => i.classList.remove('active'));
+            }
+            activeDualControllerItem = null;
+            
+            // Imposta il controller dual in stato di attesa
+            setDualControllerWaiting();
+            
+            // Rimuoviamo la selezione dai controller con sfondo bianco
+            if (whiteBgControllers) {
+                whiteBgControllers.forEach(c => c.classList.remove('active'));
+            }
+            activeWhiteBgController = null;
+            
+            // Rimuoviamo la selezione dai nuovi controller quad
+            if (quadControllers) {
+                quadControllers.forEach(c => c.classList.remove('active'));
+            }
+            if (whiteBgQuadControllers) {
+                whiteBgQuadControllers.forEach(c => c.classList.remove('active'));
+            }
+            if (triControllers) {
+                triControllers.forEach(c => c.classList.remove('active'));
+            }
+            if (whiteBgTriControllers) {
+                whiteBgTriControllers.forEach(c => c.classList.remove('active'));
+            }
+            activeQuadController = null;
+            activeWhiteBgQuadController = null;
+            activeTriController = null;
+            activeWhiteBgTriController = null;
+            
+            // Resettiamo i valori dei controller bianchi
+            if (whiteBgControllers && whiteBgControllers.length > 0) {
+                whiteBgControllers[0].textContent = '0.10';
+                updateWhiteBgControllers();
+            }
+            
+            // Resettiamo l'indice dello step a 0 e evidenziamo il primo controller numerico
+            currentStepIndex = 0;
+            if (whiteBgControllers && whiteBgControllers.length > 0) {
+                whiteBgControllers[0].classList.add('active');
+            }
+            
+            // Resettiamo i valori dinamici
+            if (whiteBgQuadControllers && whiteBgQuadControllers.length > 0) {
+                startValue = parseFloat(whiteBgQuadControllers[0].textContent.replace(',', '.')) || 1000.00;
+            } else {
+                startValue = 1000.00;
+            }
+            
+            nowValue = startValue; // Ora Now è uguale a Start
+            highestValue = nowValue; // Resetta anche il valore più alto
+            lowestValue = nowValue; // Resetta anche il valore più basso
+            drawdownValue = 0.00; // Resetta il drawdown
+            unitsValue = 0.00;
+            plValue = 0.00;
+            
+            if (whiteBgQuadControllers && whiteBgQuadControllers.length >= 4) {
+                whiteBgQuadControllers[1].textContent = nowValue.toFixed(2);
+                whiteBgQuadControllers[2].textContent = unitsValue.toFixed(0);
+                whiteBgQuadControllers[3].textContent = plValue.toFixed(2);
+            }
+            
+            // Aggiorna i valori di Highest, Lowest e Drawdown
+            if (whiteBgTriControllers && whiteBgTriControllers.length >= 3) {
+                whiteBgTriControllers[0].textContent = highestValue.toFixed(2);
+                whiteBgTriControllers[1].textContent = lowestValue.toFixed(2);
+                whiteBgTriControllers[2].textContent = drawdownValue.toFixed(2);
+            }
+            
+            // Aggiorniamo anche il valore dello Stake
+            updateStakeValue();
+            
+            setTimeout(() => {
+                isProcessing = false;
+            }, 300);
+        }
+        
+        function updateBeadRoadPadding() {
+            const beadRoads = document.querySelectorAll('.bead-road');
+            
+            beadRoads.forEach(beadRoad => {
+                if (beadRoad.classList.contains('small')) {
+                    const isMobile = window.innerWidth <= 320;
+                    const beadHeight = isMobile ? 20 : 25; /* Aggiornato con i nuovi valori */
+                    const gap = isMobile ? 8 : 7;
+                    
+                    let maxContentHeight;
+                    if (beadRoad.id === 'bead-road-1') {
+                        maxContentHeight = 2 * beadHeight + gap;
+                    } else if (beadRoad.id === 'bead-road-3') {
+                        maxContentHeight = 3 * beadHeight + 2 * gap;
+                    } else {
+                        maxContentHeight = 2 * beadHeight + gap;
+                    }
+                    
+                    const beadRoadHeight = beadRoad.offsetHeight;
+                    const padding = Math.max(0, (beadRoadHeight - maxContentHeight) / 2);
+                    
+                    beadRoad.style.paddingTop = `${padding}px`;
+                    beadRoad.style.paddingBottom = `${padding}px`;
+                } else if (beadRoad.classList.contains('large')) {
+                    const isMobile = window.innerWidth <= 320;
+                    const beadHeight = isMobile ? 18 : 23; /* Aggiornato con i nuovi valori */
+                    const gap = isMobile ? 11 : 11;
+                    const maxContentHeight = 6 * beadHeight + 5 * gap;
+                    const beadRoadHeight = beadRoad.offsetHeight;
+                    const padding = Math.max(0, (beadRoadHeight - maxContentHeight) / 2);
+                    
+                    beadRoad.style.paddingTop = `${padding}px`;
+                    beadRoad.style.paddingBottom = `${padding}px`;
+                } else if (beadRoad.classList.contains('medium')) {
+                    if (window.innerWidth > 320) {
+                        const height = parseInt(window.getComputedStyle(beadRoad).height);
+                        let padding = Math.max(8, Math.min(15, Math.floor(height * 0.24)));
+                        beadRoad.style.setProperty('--padding-bead-road', `${padding}px`);
+                    }
+                }
+            });
+        }
+        
+        // Funzione per aggiornare lo step dopo l'aggiunta di un bead
+        function updateStepAfterBead() {
+            if (!beadRoad2 || beadRoad2.children.length === 0) {
+                return;
+            }
+
+            // Prendi l'ultimo emoji (l'ultimo figlio)
+            const lastEmoji = beadRoad2.lastChild;
+
+            // Controlla il testo dell'ultimo emoji
+            if (lastEmoji.textContent === '❌') {
+                // Rimuovi la classe active dal controller numerico corrente
+                if (whiteBgControllers && whiteBgControllers[currentStepIndex]) {
+                    whiteBgControllers[currentStepIndex].classList.remove('active');
+                }
+
+                // Incrementa l'indice in base ai fallimenti consecutivi
+                // Il primo fallimento (consecutiveFailures = 1) porta allo step 1 (indice 1)
+                // Il secondo fallimento (consecutiveFailures = 2) porta allo step 2 (indice 2)
+                // e così via...
+                currentStepIndex = consecutiveFailures;
+                
+                // Assicuriamoci di non superare il massimo indice disponibile
+                if (whiteBgControllers && currentStepIndex >= whiteBgControllers.length) {
+                    currentStepIndex = whiteBgControllers.length - 1;
+                }
+
+                // Aggiungi la classe active al nuovo controller numerico
+                if (whiteBgControllers && whiteBgControllers[currentStepIndex]) {
+                    whiteBgControllers[currentStepIndex].classList.add('active');
+                }
+                
+                // Aggiorna anche il valore dello Stake
+                updateStakeValue();
+            } else if (lastEmoji.textContent === '🟢') {
+                // Rimuovi la classe active dal controller numerico corrente
+                if (whiteBgControllers && whiteBgControllers[currentStepIndex]) {
+                    whiteBgControllers[currentStepIndex].classList.remove('active');
+                }
+
+                // Resetta l'indice a 0 (primo controller numerico)
+                currentStepIndex = 0;
+                consecutiveFailures = 0; // Resetta anche il contatore dei fallimenti
+
+                // Aggiungi la classe active al primo controller numerico
+                if (whiteBgControllers && whiteBgControllers[0]) {
+                    whiteBgControllers[0].classList.add('active');
+                }
+                
+                // Aggiorna anche il valore dello Stake
+                updateStakeValue();
+            }
+            // Se l'ultimo emoji è ⚪, non facciamo nulla (l'evidenziazione rimane invariata)
+        }
+        
+        // Funzione di inizializzazione principale
+        function initializeApp() {
+            // Inizializza gli elementi DOM
+            initializeElements();
+            
+            // Inizializza gli event listener
+            initializeEventListeners();
+            
+            // Inizializziamo i valori dei controller bianchi
+            updateWhiteBgControllers();
+            
+            // Inizializziamo il primo controller numerico come attivo
+            if (whiteBgControllers && whiteBgControllers.length > 0) {
+                whiteBgControllers[0].classList.add('active');
+            }
+            
+            // Inizializziamo il valore dello Stake
+            updateStakeValue();
+            
+            // Inizializziamo i valori dinamici
+            updateDynamicValues();
+            
+            // Inizializza la quarta bead road
+            initializeFourthBeadRoad();
+            
+            // Aggiorna il padding delle bead road
+            updateBeadRoadPadding();
+            window.addEventListener('resize', updateBeadRoadPadding);
+        }
+        
+        // Funzione per forzare l'inizializzazione dopo un ritardo
+        function delayedInitialization() {
+            // Aspetta che il DOM sia completamente caricato
+            setTimeout(() => {
+                // Prova a inizializzare l'applicazione
+                try {
+                    initializeApp();
+                    console.log("Applicazione inizializzata con successo");
+                } catch (error) {
+                    console.error("Errore durante l'inizializzazione:", error);
+                    // Riprova dopo un altro ritardo
+                    setTimeout(delayedInitialization, 500);
+                }
+            }, 100);
+        }
+        
+        // Avvia l'applicazione quando il DOM è completamente caricato
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', delayedInitialization);
+        } else {
+            // DOM già caricato
+            delayedInitialization();
+        }
+    </script>
+</body>
+</html>
